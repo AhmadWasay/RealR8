@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.demo.ktapp">
+
+    <application
+        android:allowBackup="true"
+        android:label="RealR8 Mixed Kotlin + Java Demo">
+
+        <!-- Launch Activity (Kotlin) -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Notification Filter Service (Kotlin) -->
+        <service
+            android:name=".NotificationFilterService"
+            android:exported="false" />
+
+        <!-- Boot BroadcastReceiver (Kotlin) -->
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- ContentProvider Root (Kotlin) -->
+        <provider
+            android:name=".FilterContentProvider"
+            android:authorities="com.demo.ktapp.provider"
+            android:exported="false" />
+
+    </application>
+</manifest>

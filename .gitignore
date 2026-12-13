@@ -1,0 +1,20 @@
+# Maven build outputs & large shaded JAR
+target/
+
+# Generated RealR8 output directories
+realr8-output/
+realr8-kotlin-output/
+realr8-*-out/
+
+# Android / Gradle artifacts if sample apps are opened in Android Studio
+**/build/
+**/.gradle/
+**/local.properties
+
+# IDE & OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+dependency-reduced-pom.xml

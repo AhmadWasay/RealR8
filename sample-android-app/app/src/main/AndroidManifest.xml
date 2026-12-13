@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.demo.app">
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="RealR8 Demo App"
+        android:theme="@style/AppTheme">
+
+        <!-- Entry Point Activity (Launch Root) -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Secondary Activity reachable via Intent -->
+        <activity
+            android:name=".DetailActivity"
+            android:exported="false" />
+
+        <!-- Background Service Root -->
+        <service
+            android:name=".BackgroundSyncService"
+            android:exported="false" />
+
+        <!-- Broadcast Receiver Root -->
+        <receiver
+            android:name=".NetworkReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Content Provider Root -->
+        <provider
+            android:name=".AppDataProvider"
+            android:authorities="com.demo.app.provider"
+            android:exported="false" />
+
+    </application>
+
+</manifest>
